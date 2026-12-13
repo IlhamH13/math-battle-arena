@@ -118,7 +118,7 @@ sup{font-size:.68em;line-height:0}
 .stepper{display:flex;gap:.4em;flex-wrap:wrap;margin-bottom:.8em}
 .stepper span{padding:.3em .8em;border-radius:99px;font-size:.72em;font-weight:900;background:#0c1230;color:var(--muted);border:1px solid var(--line)}
 .stepper span.on{background:var(--gold);color:#2a1a00}.stepper span.done{color:var(--green)}
-.footer-nav{display:flex;justify-content:space-between;gap:.8em;margin-top:1em;flex-wrap:wrap}
+.footer-nav{display:flex;justify-content:space-between;gap:.8em;margin-top:1em;flex-wrap:wrap;position:sticky;bottom:calc(-1*clamp(.6em,2vw,1.6em));z-index:20;padding:.6em;margin-left:-.4em;margin-right:-.4em;border-radius:1em;background:rgba(10,14,40,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 -8px 24px #0007}
 /* battle */
 .battle{display:grid;grid-template-rows:auto auto 1fr;gap:clamp(.4em,1vh,.8em);height:100%;min-height:0}
 .bhead{display:flex;align-items:center;gap:.6em;flex-wrap:wrap}
@@ -140,6 +140,15 @@ sup{font-size:.68em;line-height:0}
 .fighter.right .sprite.monster svg{transform:none}
 .fighter.active .sprite{animation:bob 1.4s ease-in-out infinite}
 .fighter.ko{filter:grayscale(1);opacity:.55}
+.fighter.active .hpbox{border:2px solid var(--gold);box-shadow:0 0 0 3px #f4a93b44,0 0 22px #f4a93b88;animation:turnGlow 1.2s ease-in-out infinite}
+.fighter .sprite{position:relative}
+.fighter.active .sprite::after{content:"";position:absolute;left:50%;bottom:-8%;width:130%;height:24%;transform:translateX(-50%);background:radial-gradient(ellipse,#ffd166cc,transparent 70%);z-index:-1;pointer-events:none}
+.hpbox{position:relative}
+.turnbadge{position:absolute;top:-1.05em;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(90deg,var(--gold),#fde68a);color:#2a1a00;font-weight:900;font-size:.72em;letter-spacing:.06em;padding:.2em .8em;border-radius:99px;box-shadow:0 0 14px #f4a93b;animation:turnPulse 1s ease-in-out infinite}
+.stage.duel{padding-top:1.3em}
+.stage.duel .fighter:not(.active):not(.ko){opacity:.5;filter:saturate(.5) brightness(.8)}
+@keyframes turnGlow{50%{box-shadow:0 0 0 5px #f4a93b33,0 0 34px #f4a93bcc}}
+@keyframes turnPulse{50%{transform:translateX(-50%) scale(1.08)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .hpbox{min-width:min(42vw,260px);background:#0a0f28cc;border:1px solid var(--line);border-radius:.9em;padding:.45em .7em}
 .hpbox .nm{display:flex;justify-content:space-between;gap:.5em;font-weight:900;font-size:.85em}
@@ -162,12 +171,14 @@ sup{font-size:.68em;line-height:0}
 @keyframes flash{from{opacity:.55}to{opacity:0}}
 .teamstrip{position:absolute;z-index:3;top:.5em;left:.5em;right:.5em;display:flex;gap:.4em;flex-wrap:wrap;justify-content:center}
 .tchip{background:#0a0f28d9;border:1px solid var(--line);border-radius:.7em;padding:.25em .55em;font-size:.72em;font-weight:900;min-width:7.5em}
-.tchip.on{border-color:var(--gold);box-shadow:0 0 0 2px #ffd16655}
+.tchip.on{border-color:var(--gold);box-shadow:0 0 0 3px #ffd16688,0 0 16px #f4a93b;background:#3a2a05e6;transform:scale(1.06)}
+.tchip.on::before{content:"🎯 ";}
 .tchip .hp{height:.45em;margin-top:.15em}
 .qpanel{display:flex;flex-direction:column;gap:clamp(.5em,1.2vh,.9em);min-height:0}
 .qbox{background:linear-gradient(160deg,#1c2457,#141a3e);border:1px solid var(--line);border-radius:var(--r);padding:clamp(.8em,1.8vh,1.3em) clamp(1em,2vw,1.6em)}
 .qmeta{display:flex;gap:.5em;align-items:center;flex-wrap:wrap;font-size:.8em;margin-bottom:.4em}
-.turn{font-weight:900;color:var(--gold)}
+.turn{font-weight:900;color:#2a1a00;background:linear-gradient(90deg,var(--gold),#fde68a);padding:.3em .9em;border-radius:99px;font-size:1.2em;box-shadow:0 0 12px #f4a93b88;animation:chipPulse 1.4s ease-in-out infinite}
+@keyframes chipPulse{50%{box-shadow:0 0 22px #f4a93bdd}}
 .qtext{font-size:clamp(1.05em,1.5vw + .6vh,1.65em);font-weight:800;line-height:1.35;user-select:text}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.45em,1vh,.8em)}
 .ans{display:flex;align-items:center;gap:.8em;text-align:left;padding:.75em 1em;min-height:3.6em;border-radius:1em;background:linear-gradient(135deg,#252e66,#1b2250);border:2px solid #3b4690;font-weight:800;font-size:clamp(1em,1.2vw + .5vh,1.35em);transition:transform .12s}
@@ -217,6 +228,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.88em}
 #panda.in-stage{position:absolute;top:.4em;left:50%;right:auto;bottom:auto;transform:translateX(-50%);z-index:7;flex-direction:row-reverse;align-items:flex-start;width:max-content;max-width:96%}
 #panda.in-stage .pbody{width:clamp(38px,5.5vh,58px);animation:none}
 #panda.in-stage .bubble{border-radius:1.1em .2em 1.1em 1.1em;max-width:min(52vw,420px);font-size:.8em;padding:.5em 2em .5em .8em}
+@media (max-width:760px){#panda.in-stage{top:auto;bottom:.3em;align-items:flex-end}#panda.in-stage .bubble{max-width:72vw;border-radius:1.1em 1.1em .2em 1.1em}}
 /* modal + toast */
 .modal-bg{position:fixed;inset:0;z-index:70;background:#000a;display:grid;place-items:center;padding:1em;animation:enter .2s}
 .modal{max-width:520px;width:100%}
@@ -320,7 +332,7 @@ const HEROES = [
 ];
 
 const DEVELOPERS = [
-  ['Tita Lasiyah','20257279034'],['Nurul Maudhunah Almunawaroh','20257279012'],['Nadiyya Chaerunnisa','20257279033'],['Siti Mariah','20257279017'],['Iin Hindayati','20257279117']
+  ['Tita Lasyah','20257279034'],['Nurul Maudhunah Almunawaroh','20257279012'],['Nadiyya Chaerunnisa','20257279033'],['Siti Mariah','20257279017'],['Iin Hindayati','20257279117']
 ];
 
 /* =========================================================
@@ -526,7 +538,7 @@ const MODE_NAME = {solo:'Individual Battle',duel:'Duel Battle',team:'Team Battle
 const UI = {
   main: () => $('#main'),
   click(){ Audio.init(); SFX('click'); },
-  render(html, center=false){ document.querySelectorAll('.confetti').forEach(c=>c.remove()); window.scrollTo(0,0); $('#app').scrollTop = 0; const m = $('#main'); m.className = center ? 'center' : ''; const pd = $('#panda'); if (pd.parentElement !== document.body){ pd.classList.remove('in-stage'); document.body.appendChild(pd); }
+  render(html, center=false){ UI.root = false; document.querySelectorAll('.confetti').forEach(c=>c.remove()); window.scrollTo(0,0); $('#app').scrollTop = 0; const m = $('#main'); m.className = center ? 'center' : ''; const pd = $('#panda'); if (pd.parentElement !== document.body){ pd.classList.remove('in-stage'); document.body.appendChild(pd); }
     m.innerHTML = `<div class="screen">${html}</div>`; m.scrollTop = 0;
     const stg = m.querySelector('.stage'); if (stg){ pd.classList.add('in-stage'); stg.appendChild(pd); } },
   toast(t, ms=2400){ const el = $('#toast'); el.innerHTML = t; el.style.display = 'block'; clearTimeout(UI._tt); UI._tt = setTimeout(()=>el.style.display='none', ms); },
@@ -854,7 +866,7 @@ const Screens = {
       <div class="eyebrow">Tentang Pengembang</div><h1 class="title">👥 Identitas Pengembang</h1>
       <p style="font-size:1.05em">Disusun oleh <b>Mahasiswi Pascasarjana Program Studi Pendidikan MIPA</b><br><b style="color:var(--gold)">Universitas Indraprasta PGRI</b></p>
       <div class="grid g2" style="text-align:left;margin-top:1em">${DEVELOPERS.map(([n,nim],i)=>`<div class="card dev-card"><div class="avatar">${n.split(' ').map(x=>x[0]).slice(0,2).join('')}</div><div><b>${i+1}. ${n}</b><br><span class="muted">NIM ${nim}</span></div></div>`).join('')}</div>
-      <div class="card" style="margin-top:1em;display:inline-block"><span class="muted">Dosen Pengampu</span><br><b style="color:var(--gold);font-size:1.1em">Dr. Deddy Yusuf Aditya, M.Pd.</b></div>
+      <div class="card" style="margin-top:1em;display:inline-block"><span class="muted">Dosen Pengampu</span><br><b style="color:var(--gold);font-size:1.1em">Dr. Dedy Yusuf Aditya, M.Pd.</b></div>
       <p class="muted" style="font-size:.85em;margin-top:1.2em">Math Battle Arena – The Legend of Numbers • Media Pembelajaran Interaktif Digital (PID) Matematika Kelas VIII<br>350 soal • 7 unit • HTML, CSS & JavaScript • berjalan offline</p>
       <div class="footer-nav" style="justify-content:center"><button class="btn" onclick="UI.click();Screens.lobby()">← Kembali ke Lobby</button></div></div>`);
     Panda.screen('developers');
@@ -959,7 +971,7 @@ const Battle = {
   fighterHTML(side, i, right=false){
     const h = heroById(side.hero), s = Battle.s, act = i === s.turn && !s.over;
     return `<div class="fighter ${right?'right':''} ${act?'active':''} ${side.ko?'ko':''}" id="f${i}">
-      <div class="hpbox"><div class="nm"><span>${h.proj} ${esc(side.name)}</span><em>${side.score}</em></div><div class="hp ${Battle.hpClass(side.hp,side.maxHp)}"><i style="width:${side.hp/side.maxHp*100}%"></i></div><div class="nm" style="font-weight:700;color:var(--muted);margin-top:.15em"><span>HP ${side.hp}/${side.maxHp}</span><span>${side.streak>1?'🔥'+side.streak:''}</span></div></div>
+      <div class="hpbox">${act && s.mode==='duel' ? '<div class="turnbadge">🎯 GILIRAN MENJAWAB</div>' : ''}<div class="nm"><span>${h.proj} ${esc(side.name)}</span><em>${side.score}</em></div><div class="hp ${Battle.hpClass(side.hp,side.maxHp)}"><i style="width:${side.hp/side.maxHp*100}%"></i></div><div class="nm" style="font-weight:700;color:var(--muted);margin-top:.15em"><span>HP ${side.hp}/${side.maxHp}</span><span>${side.streak>1?'🔥'+side.streak:''}</span></div></div>
       <div class="sprite" id="sp${i}">${Art.hero(side.hero)}</div></div>`;
   },
   enemyHTML(){
@@ -992,10 +1004,10 @@ const Battle = {
         <button class="ibtn" onclick="Battle.pause()" title="Jeda">⏸<span class="lbl">Jeda</span></button>
         <div class="timer" id="timer"><span>${settings.timer?settings.duration:'∞'}</span></div>
       </div>
-      <div class="stage ${s.mode==='team'?'team':''}" style="background:linear-gradient(180deg,${w.bg[0]},${w.bg[1]})"><div class="ground"></div>${stage}</div>
+      <div class="stage ${s.mode}" style="background:linear-gradient(180deg,${w.bg[0]},${w.bg[1]})"><div class="ground"></div>${stage}</div>
       <div class="qpanel">
         <div class="qbox">
-          <div class="qmeta"><span class="turn">🎯 Giliran: ${esc(Battle.currentName())}</span><span class="pill lv-${q.level}">${q.level}</span><span class="chip" style="font-size:.85em">Unit ${q.unit}</span>
+          <div class="qmeta"><span class="turn">${s.mode==='duel'&&s.turn===0?'⬅️ ':''}🎯 Giliran: ${esc(Battle.currentName())}${s.mode==='duel'&&s.turn===1?' ➡️':''}</span><span class="pill lv-${q.level}">${q.level}</span><span class="chip" style="font-size:.85em">Unit ${q.unit}</span>
           ${canHint?`<button class="ibtn" style="height:2.2em;margin-left:auto" onclick="Battle.hint()">💡 50:50</button>`:''}</div>
           <div class="qtext">${fmt(q.question)}</div>
         </div>
@@ -1219,6 +1231,28 @@ document.addEventListener('keydown', e => {
   else if (k === 'escape') Battle.pause();
 });
 
+/* tombol Kembali HP/browser: tetap di dalam game */
+function initBackButton(){
+  const H = window.history; if (!H || !H.pushState) return;
+  let lastBack = 0, armed = false;
+  // Chrome melewati entri riwayat yang dibuat tanpa interaksi, jadi pasang saat sentuhan pertama
+  const arm = () => { if (armed) return; armed = true; H.pushState({mba:1}, ''); };
+  addEventListener('pointerdown', arm, true); addEventListener('keydown', arm, true);
+  addEventListener('popstate', () => {
+    const modals = document.querySelectorAll('.modal-bg'), modal = modals[modals.length-1], s = Battle.s;
+    if (modal){ const x = modal.querySelector('[data-r],[data-x]'); x ? x.click() : modal.remove(); }
+    else if (s && !s.over && $('.battle')) Battle.pause();
+    else if (UI.root){
+      if (Date.now() - lastBack < 2000){ H.back(); return; }
+      lastBack = Date.now(); UI.toast('Tekan <b>Kembali</b> sekali lagi untuk keluar');
+    } else {
+      const b = document.querySelector('#main .footer-nav .btn');
+      if (b) b.click(); else { UI.click(); Screens.lobby(); }
+    }
+    H.pushState({mba:1}, '');
+  });
+}
+
 /* =========================================================
    BOOT
    ========================================================= */
@@ -1228,7 +1262,9 @@ document.addEventListener('keydown', e => {
   sky.innerHTML = st;
   Panda.init(); UI.soundIcon();
   if (location.protocol.startsWith('http') && 'serviceWorker' in navigator && window.__SW__) navigator.serviceWorker.register('sw.js').catch(()=>{});
+  ['lobby','opening'].forEach(n => { const f = Screens[n]; Screens[n] = function(...a){ const r = f.apply(this, a); UI.root = true; return r; }; });
   Screens.opening();
+  initBackButton();
 })();
 </script>
 </body>
