@@ -297,7 +297,7 @@ const BANK = [{"id":1,"title":"KINGDOM OF POWERS","subtitle":"Bilangan Berpangka
 
 const WORLDS = [
   {id:1,name:'Kingdom of Powers',short:'Pangkat & Akar',icon:'👑',color:'#7c3aed',bg:['#3b1d78','#14092e'],
-   monster:{name:'Golem Pangkat',color:'#a78bfa',horn:true,eyes:1},
+   monster:{name:'Golem Pangkat',color:'#a78bfa',horn:true,eyes:2},
    summary:['a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup> dan a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup>','(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup>; a<sup>−n</sup> = 1/a<sup>n</sup>; a<sup>0</sup> = 1 (a ≠ 0)','√(a×b) = √a × √b; contoh √18 = √(9×2) = 3√2','Akar sejenis dijumlah: p√a + q√a = (p+q)√a','Notasi ilmiah: a × 10<sup>n</sup> dengan 1 ≤ a < 10']},
   {id:2,name:'Pythagoras Mountain',short:'Teorema Pythagoras',icon:'⛰️',color:'#0ea5e9',bg:['#0c4a6e','#061a2b'],
    monster:{name:'Troll Siku-Siku',color:'#38bdf8',horn:false,eyes:2},
@@ -306,19 +306,19 @@ const WORLDS = [
    monster:{name:'Ksatria Variabel',color:'#fbbf24',horn:true,eyes:2},
    summary:['Kedua ruas boleh ditambah, dikurang, dikali, atau dibagi bilangan yang sama (≠ 0)','Contoh: 5x − 7 = 13 → 5x = 20 → x = 4','Pertidaksamaan: jika dikali/dibagi bilangan NEGATIF, tanda berbalik','Soal cerita: misalkan yang ditanya dengan x, susun persamaan, selesaikan, periksa']},
   {id:4,name:'Function Forest',short:'Relasi & Fungsi',icon:'🌲',color:'#22c55e',bg:['#14532d','#052012'],
-   monster:{name:'Ent Fungsi',color:'#4ade80',horn:false,eyes:3},
+   monster:{name:'Ent Fungsi',color:'#4ade80',horn:false,eyes:2},
    summary:['Fungsi: setiap anggota domain dipasangkan dengan TEPAT SATU anggota kodomain','Domain (daerah asal), kodomain (daerah kawan), range (daerah hasil)','f(x) = ax + b → f(k) = ak + b; x variabel bebas, y = f(x) variabel terikat','Banyak pemetaan A→B = n(B)<sup>n(A)</sup>; korespondensi satu-satu = n!']},
   {id:5,name:'Coordinate Kingdom',short:'Koordinat & Garis Lurus',icon:'🧭',color:'#ec4899',bg:['#831843','#2a0716'],
    monster:{name:'Naga Kuadran',color:'#f472b6',horn:true,eyes:2},
    summary:['Titik (x, y): x = absis, y = ordinat','Kuadran I (+,+), II (−,+), III (−,−), IV (+,−)','Gradien melalui dua titik: m = (y₂ − y₁)/(x₂ − x₁)','Pada y = mx + c, gradien = m dan c = titik potong sumbu-y']},
   {id:6,name:'SPLDV Citadel',short:'SPLDV',icon:'⚖️',color:'#14b8a6',bg:['#134e4a','#04201e'],
-   monster:{name:'Hydra Kembar',color:'#2dd4bf',horn:false,eyes:4},
+   monster:{name:'Hydra Kembar',color:'#2dd4bf',horn:false,eyes:2},
    summary:['Penyelesaian SPLDV harus memenuhi KEDUA persamaan sekaligus','Metode: grafik, substitusi, eliminasi, dan gabungan','Berpotongan → 1 solusi; sejajar → tidak ada; berimpit → tak hingga','Selalu periksa jawaban dengan substitusi ke kedua persamaan']},
   {id:7,name:'Statistics Arena',short:'Statistika',icon:'📊',color:'#ef4444',bg:['#7f1d1d','#2a0808'],
-   monster:{name:'Spectre Data',color:'#f87171',horn:true,eyes:1},
+   monster:{name:'Spectre Data',color:'#f87171',horn:true,eyes:2},
    summary:['Mean = jumlah data : banyak data','Median = nilai tengah setelah data diurutkan','Modus = data yang paling sering muncul; jangkauan = terbesar − terkecil','Diagram lingkaran: sudut = persentase × 360°']}
 ];
-const BOSS = {id:'boss',name:'Raja Kekacauan Angka',short:'Final Boss',icon:'💀',color:'#e11d48',bg:['#4c0519','#12020a'],monster:{name:'Raja Kekacauan Angka',color:'#e11d48',horn:true,eyes:3,boss:true}};
+const BOSS = {id:'boss',name:'Raja Kekacauan Angka',short:'Final Boss',icon:'💀',color:'#e11d48',bg:['#4c0519','#12020a'],monster:{name:'Raja Kekacauan Angka',color:'#e11d48',horn:true,eyes:2,boss:true}};
 
 const HEROES = [
   {id:'astra',name:'Astra the Guardian',role:'Penjaga • Bertahan',color:'#3b82f6',proj:'🛡️',stats:{atk:55,def:95,spd:45},
@@ -485,7 +485,7 @@ const Art = {
     return H[id] || H.astra;
   },
   monster(m){
-    const c = m.color, boss = m.boss, eyes = m.eyes||2;
+    const c = m.color, boss = m.boss, eyes = 2; // selalu dua mata (permintaan tim: hindari mata satu)
     let eyeSvg = '';
     for (let i=0;i<eyes;i++){ const x = 60 + (i-(eyes-1)/2)*(eyes>2?18:22); eyeSvg += `<circle cx="${x}" cy="62" r="${eyes>2?7:9}" fill="#fff"/><circle cx="${x+1}" cy="64" r="${eyes>2?3.5:4.5}" fill="#111"/>`; }
     return `<svg viewBox="0 0 120 145" xmlns="http://www.w3.org/2000/svg">
@@ -532,7 +532,7 @@ const levelOf = xp => Math.floor(Math.sqrt(xp/50)) + 1;
 const xpFor = lv => 50 * (lv-1) * (lv-1);
 const fmtDate = t => new Date(t).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
 const heroById = id => HEROES.find(h => h.id === id) || HEROES[0];
-const worldById = id => id === 'boss' ? BOSS : id === 'mix' ? {id:'mix',name:'Arena Campuran',short:'Campuran',icon:'🌀',color:'#6366f1',bg:['#312e81','#0c0a2a'],monster:{name:'Chimera Angka',color:'#818cf8',horn:true,eyes:3}} : WORLDS.find(w => w.id === id);
+const worldById = id => id === 'boss' ? BOSS : id === 'mix' ? {id:'mix',name:'Arena Campuran',short:'Campuran',icon:'🌀',color:'#6366f1',bg:['#312e81','#0c0a2a'],monster:{name:'Chimera Angka',color:'#818cf8',horn:true,eyes:2}} : WORLDS.find(w => w.id === id);
 const MODE_NAME = {solo:'Individual Battle',duel:'Duel Battle',team:'Team Battle'};
 
 const UI = {
